@@ -58,7 +58,7 @@ class {{prefix}}AppClientFactory({{prefix}}ClientFactory[Literal["{{ '", "'.join
 
     {{fn_prefix}}def __call__(
         self, client_name: Literal["{{ '", "'.join(sorted(clients.keys())) }}"]
-    ) -> {{prefix}}BaseClient[HTTPError]:
+    ) -> {{prefix}}BaseClient[HTTPError]:  # type: ignore
         return {{ await_or_empty }}super().__call__(client_name)
 {%- endmacro -%}
 

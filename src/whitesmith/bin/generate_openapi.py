@@ -129,7 +129,7 @@ def request_schema_to_params(
             allparams.update({p.name: p for p in cparams})
             allschemas.update(cschemas)
             if content := creq and creq.content:
-                if media := content.application_json:
+                if media := getattr(content, "application_json", ""):
                     if media.schema_ is not None:
                         allschemarefs["oneOf"].append(media.schema_)
         return list(allparams.values()), union_request_body, allschemas
@@ -169,7 +169,7 @@ def request_schema_to_params(
     request_body: RequestBody | None = None
     if postbody:
         schema_name = get_name(request)
-        model = create_model(schema_name, **postbody)  # type: ignore
+        model = create_model(schema_name, **postbody)
 
         schemas = build_openapi_schema(schema_name, model)
 

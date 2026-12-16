@@ -42,7 +42,7 @@ class AsyncAppClientFactory(
 
     async def __call__(
         self, client_name: Literal["address", "notif", "organization"]
-    ) -> AsyncBaseClient[HTTPError]:
+    ) -> AsyncBaseClient[HTTPError]:  # ty: ignore[incompatible-method-override]
         return await super().__call__(client_name)
 
 
