@@ -43,7 +43,7 @@ jobs:
 
       - name: Check types
         run: |
-          uv run mypy src/whitesmith/
+          uv run ty check src/ tests/
 
       - name: Run tests
         run: |

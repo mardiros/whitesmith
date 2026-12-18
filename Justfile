@@ -16,7 +16,7 @@ lint:
     uv run ruff check .
 
 typecheck:
-    uv run mypy src/ tests/
+    uv run ty check src/ tests/
 
 unittests test_suite=default_test_suite:
     uv run pytest -sxv {{test_suite}}
@@ -49,6 +49,7 @@ cov test_suite=default_test_suite:
 fmt:
     uv run ruff check --fix .
     uv run ruff format src tests
+    uv run ty check --fix src tests
 
 release major_minor_patch: && changelog
     uv version --bump {{major_minor_patch}}
